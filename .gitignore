@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Local GPT training data and generated vocabulary
+/01_gpt_scaling/data/
