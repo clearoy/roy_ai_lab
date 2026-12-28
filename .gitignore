@@ -5,4 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Local GPT training data and generated vocabulary
-/01_gpt_scaling/data/
+/01_gpt_scaling/week1/data/

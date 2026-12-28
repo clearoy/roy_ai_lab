@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
+WEEK_ROOT = Path(__file__).resolve().parent
+DATA_DIR = WEEK_ROOT / "data"
 
 
 def build_vocabulary(text: str) -> tuple[dict[str, int], dict[int, str]]:
