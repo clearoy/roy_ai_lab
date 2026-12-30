@@ -32,7 +32,6 @@ if __name__ == "__main__":
         text = f.read()
 
     char_to_id, id_to_char = build_vocabulary(text)
-    tokens = encode(text, char_to_id)
 
     vocabulary = {
         "char_to_id": char_to_id,
@@ -42,7 +41,6 @@ if __name__ == "__main__":
     with open(DATA_DIR / "vocab_codebook.json", "w", encoding="utf-8") as f:
         json.dump(vocabulary, f)
 
-    np.save(DATA_DIR / "shakespeare_tokens.npy", np.array(tokens))
-
+    print("Length of vocab:", len(char_to_id))
     print("Length:", len(text))
-    print("Check for alignment:", text == decode(tokens, id_to_char))
+    print("Check for alignment:", text == decode(encode(text, char_to_id), id_to_char))
