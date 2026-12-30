@@ -6,13 +6,15 @@ import torch.nn.functional as F
 
 class BigramLM(nn.Module):
 
-    def __init__(self, vocab_size):
+    def __init__(self, vocab_size: int) -> None:
         """Initialize the trainable vocabulary-by-vocabulary embedding table."""
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, vocab_size)
         self.vocab_size = vocab_size
 
-    def forward(self, x: torch.Tensor, targets=None):
+    def forward(
+        self, x: torch.Tensor, targets: torch.Tensor | None = None
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
         """Return next-token logits and optional cross-entropy loss."""
         logits = self.embedding(x)
         if targets is None:
