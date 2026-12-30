@@ -16,31 +16,22 @@ def build_vocabulary(text: str) -> tuple[dict[str, int], dict[int, str]]:
     id_to_char = {token_id: char for char, token_id in char_to_id.items()}
     return char_to_id, id_to_char
 
+with open(DATA_DIR / "raw_data" / "shakespeare.txt", "r", encoding="utf-8") as f:
+    TEXT = f.read()
 
-def encode(text: str, char_to_id: dict[str, int]) -> list:
+CHAR_TO_ID, ID_TO_CHAR = build_vocabulary(TEXT)
+
+def encode(text: str) -> list:
     """Convert a string into a one-dimensional list of token IDs."""
-    tokens = [char_to_id[char] for char in text]
+    tokens = [CHAR_TO_ID[char] for char in text]
     return tokens
 
-def decode(tokens: list, id_to_char: dict[int, str]) -> str:
+def decode(tokens: list) -> str:
     """Reconstruct a string from a sequence of token IDs."""
-    texts = [id_to_char[idx] for idx in tokens]
+    texts = [ID_TO_CHAR[idx] for idx in tokens]
     return "".join(texts)
 
 if __name__ == "__main__":
-    with open(DATA_DIR / "raw_data" / "shakespeare.txt", "r", encoding="utf-8") as f:
-        text = f.read()
-
-    char_to_id, id_to_char = build_vocabulary(text)
-
-    vocabulary = {
-        "char_to_id": char_to_id,
-        "id_to_char": id_to_char,
-    }
-
-    with open(DATA_DIR / "vocab_codebook.json", "w", encoding="utf-8") as f:
-        json.dump(vocabulary, f)
-
-    print("Length of vocab:", len(char_to_id))
-    print("Length:", len(text))
-    print("Check for alignment:", text == decode(encode(text, char_to_id), id_to_char))
+    print("Length of codebook:", len(CHAR_TO_ID))
+    print("Length:", len(TEXT))
+    print("Check for alignment:", TEXT == decode(encode(TEXT)))
