@@ -6,6 +6,9 @@
 <title>roy_ai_lab · Hub</title>
 <script src="/shared/theme.js"></script>
 <link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script src="experiments.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
 <header class="appbar">
@@ -19,12 +22,18 @@
   </div>
 </header>
 <main class="page">
-  <div class="eyebrow">Project</div>
-  <h1 class="display">roy_ai_lab</h1>
-  <div class="empty-state">
-    <h2>No progress yet</h2>
-    <p>Updates will appear here as the work gets done.</p>
+  <div class="hero">
+    <div>
+      <h1 class="display">roy_ai_lab</h1>
+    </div>
+    <a class="btn" href="https://github.com/clearoy/roy_ai_lab">GitHub ↗</a>
   </div>
+  <section aria-labelledby="experiments-heading">
+    <div class="section-head">
+      <h2 class="display" id="experiments-heading">Experiments</h2>
+    </div>
+    <div id="experiments"></div>
+  </section>
 </main>
 </body>
 </html>
