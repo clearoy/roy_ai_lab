@@ -1,9 +1,6 @@
 """Build a character-level vocabulary and tokenize Tiny Shakespeare."""
 
-import json
 from pathlib import Path
-
-import numpy as np
 
 WEEK_ROOT = Path(__file__).resolve().parent
 DATA_DIR = WEEK_ROOT / "data"
