@@ -6,3 +6,4 @@ __pycache__/
 
 # Local GPT training data and generated vocabulary
 /01_gpt_scaling/week1/data/
+/01_gpt_scaling/week1/model/

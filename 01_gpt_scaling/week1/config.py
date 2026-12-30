@@ -4,6 +4,8 @@
 class BigramConfig:
     """Hyperparameters for the bigram language model."""
 
+    VERSION = "v1"
+
     # Contiguous dataset splits
     TRAIN_RATIO = 0.90
     VAL_RATIO = 0.10
